@@ -1,0 +1,18 @@
+# 编译产物
+findex.exe
+*.exe
+build/
+
+# 临时文件
+*.tmp
+*.in.tmp
+*.out.tmp
+
+# 本地索引文件（运行后生成）
+*.vecs.npy
+*.paths.json
+*_index*
+
+# Python 缓存
+__pycache__/
+*.pyc
