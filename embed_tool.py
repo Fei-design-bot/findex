@@ -61,7 +61,7 @@ def make_file_text(path):
     """文件名 + 目录上下文 + 文本内容摘要，作为 embedding 文本"""
     name = os.path.splitext(os.path.basename(path))[0]
     # 目录上下文：取最后 3 级目录名，给短文件名提供语义
-    # （如 007168.jpg → "007168 RUOD val images"，让它关联到水下数据集而不是别的词）
+    # （纯数字文件名加上目录后，能关联到它所属的主题，而不是和无关词混淆）
     dirpath = os.path.dirname(path)
     dirparts = [p for p in dirpath.replace('\\', '/').split('/') if p]
     ctx = ' '.join(dirparts[-3:]) if dirparts else ''

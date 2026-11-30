@@ -16,7 +16,7 @@ add_executable(findex
 target_include_directories(findex PRIVATE src)
 
 # Windows(MinGW)下静态链接 C++ 运行库，避免运行时抓错 libstdc++-6.dll
-# (常见于装了 anaconda 的机器，会导致段错误/退出码 127)
+# (常见于装了第三方 Python 发行版的机器，会导致段错误/退出码 127)
 # 注意：程序内部统一用 UTF-8，靠 main 里的 SetConsoleCP/OutputCP 把控制台切到 UTF-8，
 # 因此不要加 -fexec-charset=GBK，否则源码字面量会变 GBK、与 UTF-8 文件名不匹配。
 if(WIN32 AND NOT MSVC)
