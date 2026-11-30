@@ -13,6 +13,9 @@ build/
 *.paths.json
 *_index*
 
+# 语义索引缓存
+.findex_cache_*
+
 # Python 缓存
 __pycache__/
 *.pyc

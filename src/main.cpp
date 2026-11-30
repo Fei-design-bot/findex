@@ -3,12 +3,22 @@
 #include <iostream>
 #include <string>
 #include <filesystem>
+#include <sstream>
+#include <functional>
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
 
 namespace fs = std::filesystem;
+
+// 目录名的简单 hash，用于区分不同目录的索引缓存
+static std::string dirHash(const std::string& dir) {
+    std::size_t h = std::hash<std::string>{}(dir);
+    std::ostringstream oss;
+    oss << std::hex << h;
+    return oss.str();
+}
 
 // 收集目录下所有文件的完整路径
 static std::vector<std::string> collectAllFiles(const std::string& dir) {
@@ -50,14 +60,23 @@ int main(int argc, char* argv[]) {
     std::string toolPath = exeDir + "/embed_tool.py";
 
     if (semantic) {
-        // ===== 语义搜索模式 =====
-        std::vector<std::string> paths = collectAllFiles(dir);
-        if (paths.empty()) {
-            std::cout << "目录里没有文件。" << std::endl;
-            return 0;
-        }
+        // ===== 语义搜索模式（带索引缓存，第二次秒开）=====
         SemanticSearch sem;
-        sem.build(toolPath, paths);
+        std::string cachePrefix = exeDir + "/.findex_cache_" + dirHash(dir);
+        std::string vecBin = cachePrefix + ".vecs.bin";
+        std::string pathsTxt = cachePrefix + ".paths.txt";
+        if (sem.load(vecBin, pathsTxt)) {
+            std::cout << "已加载索引缓存（" << sem.size() << " 个文件），秒开" << std::endl;
+        } else {
+            std::vector<std::string> paths = collectAllFiles(dir);
+            if (paths.empty()) {
+                std::cout << "目录里没有文件。" << std::endl;
+                return 0;
+            }
+            sem.build(toolPath, paths);
+            sem.save(vecBin, pathsTxt);
+            std::cout << "索引已缓存，下次直接秒开" << std::endl;
+        }
         std::cout << "\n已就绪，输入自然语言搜索，:q 退出\n" << std::endl;
         std::string query;
         while (true) {
