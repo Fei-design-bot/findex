@@ -46,7 +46,7 @@ mkdir build && cd build && cmake .. && cmake --build .
 语义搜索需要 Python 依赖：
 
 ```bash
-pip install onnxruntime tokenizers
+pip install onnxruntime tokenizers pypdf
 ```
 
 使用：
@@ -80,5 +80,5 @@ findex.exe (C++)
 - [x] 语义搜索（文件名 + 目录 + 内容摘要）
 - [ ] 向量检索加速（hnswlib，文件量大时毫秒级）
 - [x] 索引缓存（避免每次重建，第二次秒开）
-- [ ] PDF 文档解析（pdfium）
+- [x] PDF 文档解析（pypdf 提取文本）
 - [ ] 图形界面 / 托盘常驻

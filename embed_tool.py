@@ -76,6 +76,17 @@ def make_file_text(path):
             summary = summary[:400]  # 截断到 400 字符
         except Exception:
             summary = ''
+    elif ext == '.pdf':
+        # PDF 用 pypdf 提取前几页文本
+        try:
+            from pypdf import PdfReader
+            reader = PdfReader(path)
+            pages = [page.extract_text() or '' for page in reader.pages[:3]]
+            summary = ' '.join(pages)
+            summary = summary.replace('\n', ' ').replace('\r', ' ')
+            summary = summary[:400]
+        except Exception:
+            summary = ''
     text = (name + ' ' + ctx + ' ' + summary).strip()
     return text[:500]
 
